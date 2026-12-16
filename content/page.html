@@ -175,11 +175,16 @@
       <div class="ba-view">
         <div class="ba-pane" id="paneBefore"><svg id="spag" preserveAspectRatio="xMidYMid slice"></svg><div class="errtip" id="errtip">step 217 failed · retry?</div></div>
         <div class="ba-pane off" id="paneAfter">
-<div class="flowclean">
-            <div class="fc-step"><small>1</small><b>Request comes in</b><span>email, form or chat</span></div>
-            <div class="fc-step"><small>2</small><b>AI does the legwork</b><span>finds the facts, drafts the reply</span></div>
-            <div class="fc-step hl"><small>3</small><b>You approve</b><span>one tap, or edit first</span></div>
-            <div class="fc-step"><small>4</small><b>Done and recorded</b><span>sent, logged, easy to undo</span></div>
+<div class="flowclean" id="flowclean">
+            <div class="fc-track" aria-hidden="true"><div class="fc-fill"></div><span class="fc-dot"></span></div>
+            <div class="fc-step"><div class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><small>Step 1</small><b>Request comes in</b><span>Email, form or chat</span>
+              <div class="fc-demo"><div class="fc-bubble">Hi, can you resend my last invoice?</div></div></div>
+            <div class="fc-step"><div class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></div><small>Step 2</small><b>AI does the legwork</b><span>Finds the facts, drafts the reply</span>
+              <div class="fc-demo"><div class="fc-line">✓ Invoice found</div><div class="fc-line">✓ Reply drafted</div><div class="fc-skel"><i></i><i></i></div></div></div>
+            <div class="fc-step hl"><div class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><small>Step 3</small><b>You approve</b><span>One tap, or edit first</span>
+              <div class="fc-demo"><div class="fc-btns"><span class="fc-b">Edit</span><span class="fc-b fc-ok">Approve</span></div></div></div>
+            <div class="fc-step"><div class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></div><small>Step 4</small><b>Done and recorded</b><span>Sent, logged, easy to undo</span>
+              <div class="fc-demo"><div class="fc-done">Sent to customer</div><div class="fc-line dim">Logged · undo available</div></div></div>
           </div>
           <div class="badges"><span>✓ tested before release</span><span>✓ every action logged</span><span>✓ easy to undo</span></div>
         </div>
@@ -212,7 +217,7 @@
       <a class="btn btn-ghost btn-lg" href="https://github.com/e6654321">GitHub ↗</a>
       <a class="btn btn-ghost btn-lg" href="https://linkedin.com/in/elram-espra">LinkedIn ↗</a>
     </div>
-    <p class="meta">Cebu, Philippines · UTC+8 · works AU hours</p>
+    <p class="meta">Cebu, Philippines · remote · flexible hours</p>
   </div>
 </section>
 </main>

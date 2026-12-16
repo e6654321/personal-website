@@ -213,11 +213,20 @@ document.querySelectorAll('.rv').forEach(el => RM ? el.classList.add('in') : io.
   const seg=document.getElementById('seg'), thumb=document.getElementById('thumb'), btns=[...seg.querySelectorAll('button')], note=document.getElementById('baNote');
   const pB=document.getElementById('paneBefore'), pA=document.getElementById('paneAfter');
   const notes={before:'hundreds of steps · breaks quietly · hard to change', after:'four clear steps · a person stays in control'};
-  const go = v => { btns.forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v)); const b=btns.find(b=>b.dataset.v===v); thumb.style.width=b.offsetWidth+'px'; thumb.style.transform=`translateX(${b.offsetLeft-3}px)`; pB.classList.toggle('off',v!=='before'); pA.classList.toggle('off',v!=='after'); note.textContent=notes[v]; };
+  const fc=document.getElementById('flowclean'), fcs=fc?[...fc.querySelectorAll('.fc-step')]:[]; let fcRun=0;
+  const fcPlay = async () => {
+    if(!fc) return; const me=++fcRun;
+    const paint = (i, clicked) => { fcs.forEach((st,k)=>{ st.classList.toggle('on',k===i); st.classList.toggle('done',k<i); st.classList.toggle('clicked', k===2 && (clicked || i>2)); }); fc.style.setProperty('--p', Math.max(0,i)/3); };
+    if (RM) { fcs.forEach(st=>{st.classList.add('done');}); fcs[2].classList.add('clicked'); fc.style.setProperty('--p',1); return; }
+    paint(-1,false); await sleep(300);
+    for (let i=0;i<4;i++){ if(me!==fcRun) return; paint(i,false); await sleep(i===2?900:1300); if(i===2){ if(me!==fcRun) return; paint(2,true); await sleep(900);} }
+    if(me===fcRun){ fcs.forEach(st=>{st.classList.remove('on');st.classList.add('done');}); }
+  };
+  const go = v => { btns.forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v)); const b=btns.find(b=>b.dataset.v===v); thumb.style.width=b.offsetWidth+'px'; thumb.style.transform=`translateX(${b.offsetLeft-3}px)`; pB.classList.toggle('off',v!=='before'); pA.classList.toggle('off',v!=='after'); note.textContent=notes[v]; if(v==='after') fcPlay(); else fcRun++; };
   btns.forEach(b=>b.addEventListener('click',()=>{auto=false;go(b.dataset.v)}));
   let auto=!RM; go('before');
-  if (auto) setInterval(()=>{ if(auto) go(pB.classList.contains('off')?'before':'after'); }, 4000);
-  addEventListener('resize',()=>go(pB.classList.contains('off')?'after':'before'));
+  if (auto) setInterval(()=>{ if(auto) go(pB.classList.contains('off')?'before':'after'); }, 8000);
+  addEventListener('resize',()=>{ const b=btns.find(b=>b.getAttribute('aria-pressed')==='true'); if(b){ thumb.style.width=b.offsetWidth+'px'; thumb.style.transform=`translateX(${b.offsetLeft-3}px)`; } });
 })();
 
 addEventListener('load', () => {
