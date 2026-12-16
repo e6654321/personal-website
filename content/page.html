@@ -1,0 +1,228 @@
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="brand"><i>EE</i>Elram Espra</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a><a href="#deep">Case studies</a><a href="#xp">Experience</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-ghost" href="mailto:enespra@gmail.com">Email me</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="gridbg"></div>
+  <div class="streaks" aria-hidden="true"><div class="glow"></div><div class="streak"></div><div class="streak s2"></div><div class="streak s3"></div><div class="streak s4"></div></div>
+  <div class="wrap">
+    <span class="pill"><b></b>Open to contract roles · remote · UTC+8</span>
+    <h1>I build AI systems and the <span>software around them.</span></h1>
+    <p class="sub">AI engineer and full-stack developer. Six years shipping web, mobile and backend for fintech, health and Web3. These days I build Claude agents, MCP connectors and the apps they plug into.</p>
+    <div class="hero-cta">
+      <a class="btn btn-light btn-lg" href="#work">See the work</a>
+      <a class="btn btn-ghost btn-lg" href="#contact">Get in touch</a>
+    </div>
+
+    <div class="palette rv" id="palette" role="region" aria-label="Project search demo">
+      <div class="pal-in">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <div class="pal-q" id="palQ"><span class="ph">Search projects, stacks, roles…</span></div>
+        <kbd>⌘K</kbd>
+      </div>
+      <div class="pal-sec" id="palSec">Suggestions</div>
+      <ul class="pal-list" id="palList"></ul>
+      <div class="pal-foot"><span><kbd>↵</kbd> open</span><span class="hide-s"><kbd>↑</kbd><kbd>↓</kbd> move</span><span class="sp" id="palCount">3 results</span></div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
+</section>
+
+<!-- WORK BENTO -->
+<section class="s" id="work">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="kicker">Selected work</p>
+      <h2>AI systems and the apps they run on</h2>
+      <p class="lead">A mix of what I build now and what I shipped before. Studio client names are left out on purpose.</p>
+    </div>
+
+    <div class="bento">
+      <article class="cell w4 rv" id="p-connector">
+        <div class="txt"><span class="tag ai">AI · MCP</span><h3>One Claude connector into a whole business</h3><p>Remote MCP server giving a team's Claude access to the CRM, knowledge base, Gmail, Drive, WhatsApp, ad platforms and Xero. Scoped keys, audit log, preview before risky writes.</p></div>
+        <div class="vis hub" id="hubA"></div>
+      </article>
+
+      <article class="cell rv" id="p-assistant">
+        <div class="txt"><span class="tag ai">AI · Agent SDK</span><h3>338 n8n nodes to one tested agent</h3><p>Rebuilt a team assistant on the Claude Agent SDK. About 1,000 lines of TypeScript, 11 tools.</p></div>
+        <div class="vis"><div class="chat" id="chatA"></div></div>
+      </article>
+
+      <article class="cell half rv" id="p-mcash">
+        <div class="txt"><span class="tag">React Native · Fintech</span><h3>MCash wallet</h3><p>Digital wallet and money transfer app for M Lhuillier. OTP auth, payments, releases.</p></div>
+        <div class="vis"><div class="phone"><img src="/screenshots/mcash-screen.jpg" alt="MCash app screen"></div></div>
+      </article>
+
+      <article class="cell half rv" id="p-mwell">
+        <div class="txt"><span class="tag">React Native · Health</span><h3>mWell Health ID</h3><p>Digital health ID and records with secure document viewing.</p></div>
+        <div class="vis"><div class="phone"><img src="/screenshots/mwell-screen.png" alt="mWell app screen"></div></div>
+      </article>
+
+      <article class="cell rv" id="p-ncc">
+        <div class="txt"><span class="tag">NestJS · Microservices</span><h3>NCC Hub 2.0</h3><p>NestJS services talking over RabbitMQ, CASL permissions, event and attendance APIs.</p></div>
+        <div class="vis"><div class="queue"><div class="svc"><b>core</b>membership</div><div class="lane"></div><span class="msgdot"></span><span class="msgdot"></span><span class="msgdot"></span><div class="svc"><b>events</b>attendance</div></div></div>
+      </article>
+
+      <article class="cell w3 rv" id="p-wmb">
+        <div class="txt"><span class="tag">Next.js · Firebase · AI</span><h3>Watch My Back</h3><p>Community safety reporting with an agency dashboard and AI transcription of reports.</p></div>
+        <div class="vis"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>watchmyback.org</span></div><div class="shot"><img src="/screenshots/watchmyback.png" alt="Watch My Back login"></div></div></div>
+      </article>
+
+      <article class="cell w3 rv" id="p-tokentable">
+        <div class="txt"><span class="tag">Web3 · Solidity</span><h3>TokenTable at EthSign</h3><p>Token vesting and unlock platform. Smart contracts and the app around them.</p></div>
+        <div class="vis"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>tokentable.xyz</span></div><div class="shot"><img class="scroll" src="/screenshots/tokentable-real.jpg" alt="TokenTable site"></div></div></div>
+      </article>
+
+      <article class="cell w3 rv" id="p-proposals">
+        <div class="txt"><span class="tag ai">AI · Node · React</span><h3>Proposals drafted from client files</h3><p>Intake that AI fills from uploaded files, a five-year financial model, proposals rendered to PDF.</p></div>
+        <div class="vis"><div class="form" id="formA">
+          <div class="field"><small>Business <span class="ai">filled by AI</span></small><div class="v" data-v="Example Co, 2 locations"></div></div>
+          <div class="field"><small>Annual revenue <span class="ai">from P&amp;L.pdf</span></small><div class="v" data-v="Read from the uploaded P&amp;L"></div></div>
+          <div class="field"><small>Biggest cost</small><div class="v" data-v="Flagged for adviser review"></div></div>
+          <span class="stamp fade" id="stampA">Ready for adviser review</span>
+        </div></div>
+      </article>
+
+      <article class="cell w3 rv" id="p-mpic">
+        <div class="txt"><span class="tag">Next.js · Enterprise</span><h3>MPIC sustainability platform</h3><p>Sustainability tracking and reporting for a conglomerate's subsidiaries.</p></div>
+        <div class="vis"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>sustainability.mpic.com.ph</span></div><div class="shot"><img src="/screenshots/mpic-sustainability.png" alt="MPIC platform"></div></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PHONES -->
+<section class="s" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv" style="text-align:center"><p class="kicker">Mobile</p><h2 style="margin:0 auto">Shipped to the App Store and Play Store</h2></div>
+    <div class="phones" id="phones">
+      <div class="phone"><img src="/screenshots/mcash-screen.jpg" alt="MCash"></div>
+      <div class="phone"><img src="/screenshots/mwell-screen.png" alt="mWell"></div>
+      <div class="phone"><img src="/screenshots/rentcircle-screen.jpg" alt="RentCircle"></div>
+      <div class="phone"><img src="/screenshots/truest-screen.jpg" alt="Truest camera app"></div>
+    </div>
+    <p class="ph-cap">MCash · mWell · RentCircle · Truest &nbsp;/&nbsp; React Native, Firebase, Sentry, Fastlane</p>
+  </div>
+</section>
+
+<!-- STICKY CASE STUDIES -->
+<section class="s" id="deep" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head rv"><p class="kicker">Deep dives</p><h2>How three of them work</h2></div>
+    <div class="cs">
+      <div class="steps">
+        <div class="step" data-panel="0">
+          <span class="n">01 / Claude connector</span>
+          <h3>Give the team's Claude one door into everything</h3>
+          <p>The team used Claude daily but it couldn't see the CRM or any of their tools. Every answer started with copy and paste.</p>
+          <ul><li>Remote MCP server, bearer tokens, Streamable HTTP</li><li>Semantic search with embeddings run in Postgres</li><li>Read, write and admin keys per role, every write logged with revert</li></ul>
+          <div class="chips"><span class="chip">TypeScript</span><span class="chip">MCP SDK</span><span class="chip">Supabase</span><span class="chip">pgvector</span></div>
+        </div>
+        <div class="step" data-panel="1">
+          <span class="n">02 / Agent SDK assistant</span>
+          <h3>Replace a 338-node workflow with code you can test</h3>
+          <p>The old chat assistant lived in n8n. It worked, but nobody could safely change it or roll it back.</p>
+          <ul><li>Claude Agent SDK behind a Telegram webhook</li><li>n8n kept for scheduled syncs, called as a tool gateway</li><li>Same session table, so history survived the cutover</li></ul>
+          <div class="chips"><span class="chip">Agent SDK</span><span class="chip">TypeScript</span><span class="chip">n8n</span><span class="chip">Telegram</span></div>
+        </div>
+        <div class="step" data-panel="2">
+          <span class="n">03 / MCash wallet</span>
+          <h3>Money transfers in a React Native app</h3>
+          <p>Mobile wallet for a national remittance network in the Philippines, on iOS and Android.</p>
+          <ul><li>Registration and login with OTP verification</li><li>Payments and transfers against the ML Money APIs</li><li>Release builds and store submissions</li></ul>
+          <div class="chips"><span class="chip">React Native</span><span class="chip">TypeScript</span><span class="chip">Firebase</span><span class="chip">Sentry</span></div>
+        </div>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="bar"><i></i><i></i><i></i><span id="stageTitle">connector · live</span></div>
+        <div class="panel on" data-i="0">
+          <div class="p1"><div class="hub" id="hubB"></div><div class="log" id="logB"></div></div>
+        </div>
+        <div class="panel" data-i="1">
+          <div class="p2"><div class="top"><div class="av">A</div><div><b>Team assistant</b><small>online</small></div></div><div class="body"><div class="chat" id="chatB"></div></div></div>
+        </div>
+        <div class="panel" data-i="2">
+          <div class="p3">
+            <div class="phone"><img src="/screenshots/mcash-screen.jpg" alt="MCash"></div>
+            <div class="cards">
+              <div class="mini"><small>Verify number</small>Enter the code we sent<div class="otp" id="otp"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+              <div class="mini"><small>Send money</small><b style="font-size:20px">₱ 1,000.00</b><div style="color:var(--ok);font:500 12px var(--mono);margin-top:4px" id="txOk">✓ transfer confirmed</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE AFTER -->
+<section class="s" id="ba" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head rv"><p class="kicker">Before / after</p><h2>Same assistant, two ways to build it</h2></div>
+    <div class="ba rv">
+      <div class="ba-top">
+        <div class="seg" id="seg"><span class="thumb" id="thumb"></span><button type="button" aria-pressed="true" data-v="before">Before · n8n</button><button type="button" aria-pressed="false" data-v="after">After · TypeScript</button></div>
+        <span class="ba-note" id="baNote">338 nodes · no tests · hard to roll back</span>
+      </div>
+      <div class="ba-view">
+        <div class="ba-pane" id="paneBefore"><svg id="spag" preserveAspectRatio="xMidYMid slice"></svg><div class="errtip" id="errtip">node 217 failed · retry?</div></div>
+        <div class="ba-pane off" id="paneAfter">
+<pre class="code"><span class="c">// agent.ts · one of ~1,000 lines</span>
+<span class="k">const</span> agent = <span class="f">createAgent</span>({
+  model: <span class="s">"claude"</span>,
+  tools: [gmail, crm, knowledgeBase, calendar, drive, <span class="c">/* 11 total */</span>],
+  gateway: <span class="f">n8nToolGateway</span>(env.N8N_URL),  <span class="c">// OAuth stays in n8n</span>
+  sessions: supabase.<span class="f">from</span>(<span class="s">"chat_sessions"</span>), <span class="c">// same table, no migration</span>
+});
+
+<span class="k">export async function</span> <span class="f">onTelegram</span>(msg: Update) {
+  <span class="k">const</span> reply = <span class="k">await</span> agent.<span class="f">run</span>(msg, { draftOnly: <span class="k">true</span> });
+  <span class="k">return</span> telegram.<span class="f">send</span>(msg.chat.id, reply);
+}</pre>
+          <div class="badges"><span>✓ tests pass</span><span>✓ versioned</span><span>✓ rollback tested</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="s" id="xp" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head rv"><p class="kicker">Experience</p><h2>Where I've done it</h2></div>
+    <div class="xp">
+      <div class="xrow rv"><span class="yr">2026 to now</span><div><h3>AI Automation Engineer <em>· Sydney studio, remote</em></h3><p>Sole AI engineer for the studio and its ventures. CRM, MCP connectors, Claude agents, e-commerce and client platforms.</p></div><div class="chips"><span class="chip">Claude</span><span class="chip">MCP</span><span class="chip">Next.js</span><span class="chip">Supabase</span></div></div>
+      <div class="xrow rv"><span class="yr">2020 to 2026</span><div><h3>Senior Full-Stack Developer <em>· Symph</em></h3><p>Lead dev on fintech, health and enterprise projects: MCash, ML Shop, mWell, MPIC, NCC microservices, plus n8n and Zapier automations.</p></div><div class="chips"><span class="chip">React Native</span><span class="chip">NestJS</span><span class="chip">RabbitMQ</span></div></div>
+      <div class="xrow rv"><span class="yr">2022 to 2023</span><div><h3>Smart contract developer <em>· EthSign</em></h3><p>TokenTable vesting contracts and the document signing backend. ETHGlobal hackathon win along the way.</p></div><div class="chips"><span class="chip">Solidity</span><span class="chip">Web3</span></div></div>
+      <div class="xrow rv"><span class="yr">2018 to 2022</span><div><h3>BS Computer Science, Cum Laude <em>· CIT University</em></h3><p>Cebu, Philippines.</p></div><div class="chips"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="ring" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker">Contact</p>
+    <h2>Hiring for AI or full-stack work?</h2>
+    <p class="lead">I'm open to contract roles, remote. Send me the role and I'll reply within a day.</p>
+    <div class="hero-cta">
+      <a class="btn btn-light btn-lg" href="mailto:enespra@gmail.com">Email me</a>
+      <a class="btn btn-ghost btn-lg" href="https://github.com/e6654321">GitHub ↗</a>
+      <a class="btn btn-ghost btn-lg" href="https://linkedin.com/in/elram-espra">LinkedIn ↗</a>
+    </div>
+    <p class="meta">Cebu, Philippines · UTC+8 · works AU hours</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Elram Espra</span><nav><a href="https://github.com/e6654321">GitHub</a><a href="https://linkedin.com/in/elram-espra">LinkedIn</a><a href="mailto:enespra@gmail.com">Email</a></nav></div></footer>
