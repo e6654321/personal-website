@@ -1,6 +1,12 @@
 import './globals.css'
 import type { Metadata, Viewport } from 'next'
 import { site } from '@/lib/content'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+
+// Version the motion script by content so browsers never pair new markup with a cached old script.
+const jsVersion = createHash('md5').update(readFileSync(path.join(process.cwd(), 'public', 'js', 'site.js'))).digest('hex').slice(0, 10)
 
 const title = `${site.name} · AI engineer & full-stack developer`
 
@@ -51,7 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
-        <script src="/js/site.js" defer />
+        <script src={`/js/site.js?v=${jsVersion}`} defer />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

@@ -230,8 +230,12 @@ h2{font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.02;letter-spacing:-.03em;fon
 .ba-pane{position:absolute;inset:0;transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .ba-pane.off{opacity:0;transform:scale(.985);pointer-events:none}
 #spag{width:100%;height:100%}
-#spag line{stroke:rgba(255,255,255,.1)}
-#spag rect{fill:#1d1d20;stroke:rgba(255,255,255,.18)}
+#spag line{stroke:rgba(255,255,255,.1);transition:stroke .3s}
+#spag line.hot{stroke:rgba(61,220,132,.75);stroke-width:1.8}
+#spag line.hotbad{stroke:var(--acc);stroke-width:2}
+#spag rect{fill:#1d1d20;stroke:rgba(255,255,255,.18);transition:fill .25s,stroke .25s}
+#spag rect.ok{fill:rgba(61,220,132,.28);stroke:var(--ok)}
+#spag rect.warn{fill:rgba(255,178,36,.22);stroke:var(--acc2)}
 #spag rect.bad{fill:#3a1410;stroke:var(--acc);animation:bad 1.2s ease-in-out infinite}
 @keyframes bad{50%{fill:#5a1a12}}
 .errtip{position:absolute;font:500 12px var(--mono);background:#2a0f0b;border:1px solid var(--acc);color:#ffb8a8;padding:6px 10px;border-radius:8px}
@@ -316,3 +320,7 @@ footer nav{display:flex;gap:18px}
   .fc-demo{grid-column:2;max-width:none;min-height:0;margin-top:8px}
   .ba-view:has(.flowclean){height:780px}
 }
+
+.errtip{transition:left .5s var(--ease),top .5s var(--ease)}
+.errtip.pop{animation:tippop .45s var(--ease)}
+@keyframes tippop{0%{transform:scale(.85);opacity:.3}60%{transform:scale(1.06)}100%{transform:none;opacity:1}}

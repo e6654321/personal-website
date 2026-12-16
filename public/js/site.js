@@ -205,11 +205,37 @@ document.querySelectorAll('.rv').forEach(el => RM ? el.classList.add('in') : io.
   const svg = document.getElementById('spag'), W=1100, H=420; svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
   let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
   const nodes=[]; for(let i=0;i<150;i++) nodes.push([20+rnd()*(W-60), 20+rnd()*(H-40)]);
-  let h=''; for(let i=0;i<260;i++){ const a=nodes[Math.floor(rnd()*nodes.length)], b=nodes[Math.floor(rnd()*nodes.length)]; h+=`<line x1="${a[0]+12}" y1="${a[1]+6}" x2="${b[0]+12}" y2="${b[1]+6}"/>`; }
+  let h=''; const edges=[], adj=nodes.map(()=>[]); for(let i=0;i<260;i++){ const ai=Math.floor(rnd()*nodes.length), bi=Math.floor(rnd()*nodes.length), a=nodes[ai], b=nodes[bi]; if(ai===bi) continue; adj[ai].push([bi,edges.length]); adj[bi].push([ai,edges.length]); edges.push([ai,bi]); h+=`<line id="e${edges.length-1}" x1="${a[0]+12}" y1="${a[1]+6}" x2="${b[0]+12}" y2="${b[1]+6}"/>`; }
   const bad = 61;
-  nodes.forEach((n,i)=> h+=`<rect x="${n[0]}" y="${n[1]}" width="24" height="12" rx="3"${i===bad?' class="bad"':''}/>`);
+  nodes.forEach((n,i)=> h+=`<rect id="n${i}" x="${n[0]}" y="${n[1]}" width="24" height="12" rx="3"${i===bad?' class="bad"':''}/>`);
   svg.innerHTML=h;
   const tip = document.getElementById('errtip'); tip.style.left = Math.min(nodes[bad][0]/W*100, 70)+'%'; tip.style.top = (nodes[bad][1]/H*100 + 4)+'%';
+  /* simulated runs: green path, then a red failure somewhere along it */
+  const msgs=['step 217 failed · retry?','timed out at step 88','missing field · step 143','rate limited · step 61','auth expired · step 12','duplicate sent · step 190'];
+  const nEl=i=>document.getElementById('n'+i), eEl=i=>document.getElementById('e'+i);
+  const fails=[]; let mi=0;
+  const moveTip=(i,msg)=>{ tip.style.left=Math.min(Math.max(nodes[i][0]/W*100-6,2),68)+'%'; tip.style.top=Math.min(nodes[i][1]/H*100+5,86)+'%'; tip.textContent=msg; tip.classList.remove('pop'); void tip.offsetWidth; tip.classList.add('pop'); };
+  const runOnce = async () => {
+    if (pB.classList.contains('off')) return;
+    let cur=Math.floor(rnd()*nodes.length); const path=[];
+    const hops=6+Math.floor(rnd()*6), failAt=rnd()<0.8?2+Math.floor(rnd()*(hops-2)):-1;
+    for(let k=0;k<hops;k++){
+      const ne=nEl(cur); if(!ne) break;
+      if(k===failAt){
+        ne.classList.add('bad'); if(path.length) eEl(path[path.length-1][1])?.classList.add('hotbad');
+        fails.push(cur); if(fails.length>3){ const o=fails.shift(); nEl(o)?.classList.remove('bad'); }
+        moveTip(cur, msgs[mi++%msgs.length]);
+        // a couple of neighbours go amber: retries piling up
+        adj[cur].slice(0,2).forEach(([j])=>{ const w=nEl(j); w?.classList.add('warn'); setTimeout(()=>w?.classList.remove('warn'),1800); });
+        break;
+      }
+      ne.classList.add('ok'); setTimeout(()=>ne.classList.remove('ok'),1400);
+      const opts=adj[cur]; if(!opts.length) break; const [nx,ei]=opts[Math.floor(rnd()*opts.length)];
+      const le=eEl(ei); le?.classList.add('hot'); setTimeout(()=>le?.classList.remove('hot','hotbad'),1600);
+      path.push([cur,ei]); cur=nx; await sleep(170);
+    }
+  };
+  if (!RM) { const tick=async()=>{ await runOnce(); setTimeout(tick, 650+rnd()*500); }; setTimeout(tick, 800); }
   const seg=document.getElementById('seg'), thumb=document.getElementById('thumb'), btns=[...seg.querySelectorAll('button')], note=document.getElementById('baNote');
   const pB=document.getElementById('paneBefore'), pA=document.getElementById('paneAfter');
   const notes={before:'hundreds of steps · breaks quietly · hard to change', after:'four clear steps · a person stays in control'};
