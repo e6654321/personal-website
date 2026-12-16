@@ -8,5 +8,5 @@ export const site = {
   github: 'https://github.com/e6654321',
   location: 'Cebu, Philippines',
   description:
-    'Elram Espra is an AI engineer and full-stack developer in Cebu. Claude agents, MCP connectors, and six years of web, mobile and backend work in fintech, health and Web3.',
+    'Elram Espra builds AI assistants, automations and web and mobile apps that save teams time. Six years shipping products for fintech, health and startups. Works with teams remotely.',
 }

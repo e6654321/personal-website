@@ -4,7 +4,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* marquee */
 (() => {
-  const tools = ['Claude API','Agent SDK','MCP','n8n','TypeScript','Next.js','NestJS','React Native','Supabase','Postgres','pgvector','Firebase','RabbitMQ','Railway','GCP','AWS','Sentry','Solidity'];
+  const tools = ['Claude','OpenAI','n8n','Zapier','Gmail','Google Workspace','WhatsApp','Xero','WordPress','Google Ads','Meta Ads','React','Next.js','React Native','iOS','Android','Firebase','AWS'];
   const t = document.getElementById('mq');
   t.innerHTML = [...tools, ...tools].map(x => `<span>${x}</span>`).join('');
 })();
@@ -14,18 +14,18 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const Q = document.getElementById('palQ'), L = document.getElementById('palList'), C = document.getElementById('palCount'), S = document.getElementById('palSec');
   const col = {ai:'#ff5a36', m:'#ffb224', b:'#7dd3fc', w:'#3ddc84'};
   const sets = [
-    {q:'show me AI projects', items:[
-      ['AI','ai','Claude connector','MCP server into a whole business','p-connector'],
-      ['AG','ai','Agent SDK assistant','338 n8n nodes to one agent','p-assistant'],
-      ['PR','ai','Proposal platform','Drafts from client files','p-proposals']]},
-    {q:'react native apps', items:[
+    {q:'AI that saves my team time', items:[
+      ['AI','ai','Business assistant','Answers from records, email and files','p-connector'],
+      ['FU','ai','Follow-up assistant','Drafts ready for a yes','p-assistant'],
+      ['PR','ai','Proposal drafting','From client files to proposal','p-proposals']]},
+    {q:'mobile apps', items:[
       ['MC','m','MCash wallet','Fintech · iOS and Android','p-mcash'],
       ['MW','m','mWell Health ID','Health records app','p-mwell'],
       ['TR','m','Truest','Secure camera app','p-mcash']]},
-    {q:'backend', items:[
-      ['NC','b','NCC Hub 2.0','NestJS microservices · RabbitMQ','p-ncc'],
-      ['TT','w','TokenTable','Vesting smart contracts','p-tokentable'],
-      ['MP','b','MPIC sustainability','Enterprise reporting','p-mpic']]}
+    {q:'web platforms', items:[
+      ['WB','b','Watch My Back','Community safety reporting','p-wmb'],
+      ['MP','b','MPIC sustainability','Reporting across a group','p-mpic'],
+      ['TT','w','TokenTable','Token vesting platform','p-tokentable']]}
   ];
   const render = (set, animate) => {
     S.textContent = 'Projects';
@@ -68,14 +68,14 @@ function hub(el, labels){
     if (!RM) html += `<circle r="3.5" class="pkt${i%3===1?' g':''}"><animateMotion dur="${2+ (i%3)*0.6}s" begin="${i*0.35}s" repeatCount="indefinite"><mpath href="#${el.id}w${i}"/></animateMotion></circle>`;
   });
   if (!narrow) html += `<path class="wire" d="M${cx+34},${cy} L${W-20},${cy}" stroke-dasharray="4 5"/>`;
-  html += `<rect class="core" x="${cx-34}" y="${cy-20}" width="68" height="40" rx="10"/><text x="${cx}" y="${cy+4}" text-anchor="middle" style="fill:#ff8a6b;font-weight:600">claude</text>`;
+  html += `<rect class="core" x="${cx-34}" y="${cy-20}" width="68" height="40" rx="10"/><text x="${cx}" y="${cy+4}" text-anchor="middle" style="fill:#ff8a6b;font-weight:600">AI</text>`;
   if (!narrow) {
-  html += `<rect class="node" x="${W-104}" y="${cy-30}" width="84" height="22" rx="6"/><text x="${W-94}" y="${cy-15}">team</text>`;
-  html += `<rect class="node" x="${W-104}" y="${cy+8}" width="84" height="22" rx="6" style="stroke:rgba(255,178,36,.5)"/><text x="${W-94}" y="${cy+23}" style="fill:#ffb224">audit log</text>`;
+  html += `<rect class="node" x="${W-104}" y="${cy-30}" width="84" height="22" rx="6"/><text x="${W-94}" y="${cy-15}">your team</text>`;
+  html += `<rect class="node" x="${W-104}" y="${cy+8}" width="84" height="22" rx="6" style="stroke:rgba(255,178,36,.5)"/><text x="${W-94}" y="${cy+23}" style="fill:#ffb224">approval</text>`;
     }
   svg.innerHTML = html; el.innerHTML=''; el.appendChild(svg);
 }
-const drawHubs = () => { hub(document.getElementById('hubA'), ['CRM','Gmail','Drive','WhatsApp','Xero','Google Ads']); hub(document.getElementById('hubB'), ['CRM','Knowledge','Gmail','Calendar','n8n']); };
+const drawHubs = () => { hub(document.getElementById('hubA'), ['Customers','Email','Files','Chat','Accounts','Ads']); hub(document.getElementById('hubB'), ['Customers','Policies','Email','Calendar','Files']); };
 
 /* chat loops */
 async function chatLoop(el, script){
@@ -104,7 +104,7 @@ const chatScriptA = [
 ];
 const chatScriptB = [
   ['msg me','Who hasn\'t replied to last week\'s proposal?'],
-  ['toolcall','→ crm.search_deals(stage: "proposal sent")'],
+  ['toolcall','checking your customer list…'],
   ['msg bot','2 leads have not replied. Draft a follow-up for both?'],
   ['msg me','Yes, keep it short'],
   ['approve','<span>2 Gmail drafts</span><span class="b"><button>Edit</button><button class="y">Approve</button></span>','<span style="color:var(--ok)">✓ Drafts saved to Gmail · logged</span>']
@@ -139,14 +139,14 @@ async function formLoop(){
 function logLoop(id){
   const el = document.getElementById(id);
   const lines = [
-    ['<span class="ac">read</span> crm.contacts · 12 rows'],
-    ['<span class="ac">search</span> kb "refund policy" · 3 chunks'],
-    ['<span class="wt">preview</span> gmail.draft → waiting for yes'],
-    ['<span class="ok">approved</span> by reviewer · draft saved'],
-    ['<span class="ac">read</span> xero.invoices · read only'],
-    ['<span class="wt">preview</span> ads.pause_campaign → waiting'],
-    ['<span class="ok">reverted</span> crm.update #4821 by admin'],
-    ['<span class="ac">write</span> crm.note · logged #4822'],
+    ['<span class="ac">found</span> 12 customers due for follow-up'],
+    ['<span class="ac">checked</span> refund policy · 3 answers'],
+    ['<span class="wt">drafted</span> email · waiting for approval'],
+    ['<span class="ok">approved</span> · email sent'],
+    ['<span class="ac">checked</span> invoices · view only'],
+    ['<span class="wt">suggested</span> pausing an ad · waiting'],
+    ['<span class="ok">undone</span> a change, one click'],
+    ['<span class="ac">added</span> a note to the customer'],
   ];
   let i = 0, t = new Date(2026,11,16,9,12);
   const push = () => {
@@ -182,7 +182,7 @@ document.querySelectorAll('.rv').forEach(el => RM ? el.classList.add('in') : io.
 /* sticky stage + mobile inline panels */
 (() => {
   const steps = [...document.querySelectorAll('.step')], panels = [...document.querySelectorAll('#stage .panel')], title = document.getElementById('stageTitle');
-  const titles = ['connector · live','assistant · telegram','mcash · ios'];
+  const titles = ['assistant · live','team chat','mcash · ios'];
   // mobile clones
   steps.forEach((s,i) => { const w = document.createElement('div'); w.className='inline-panel'; const c = panels[i].cloneNode(true); c.classList.add('on'); c.querySelectorAll('[id]').forEach(n => n.id = n.id + 'm'); w.appendChild(c); s.appendChild(w); });
   const set = i => { steps.forEach((s,k)=>s.classList.toggle('on',k===i)); panels.forEach((p,k)=>p.classList.toggle('on',k===i)); title.textContent = titles[i]; };
@@ -212,7 +212,7 @@ document.querySelectorAll('.rv').forEach(el => RM ? el.classList.add('in') : io.
   const tip = document.getElementById('errtip'); tip.style.left = Math.min(nodes[bad][0]/W*100, 70)+'%'; tip.style.top = (nodes[bad][1]/H*100 + 4)+'%';
   const seg=document.getElementById('seg'), thumb=document.getElementById('thumb'), btns=[...seg.querySelectorAll('button')], note=document.getElementById('baNote');
   const pB=document.getElementById('paneBefore'), pA=document.getElementById('paneAfter');
-  const notes={before:'338 nodes · no tests · hard to roll back', after:'~1,000 lines · 11 tools · tested, versioned'};
+  const notes={before:'hundreds of steps · breaks quietly · hard to change', after:'four clear steps · a person stays in control'};
   const go = v => { btns.forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v)); const b=btns.find(b=>b.dataset.v===v); thumb.style.width=b.offsetWidth+'px'; thumb.style.transform=`translateX(${b.offsetLeft-3}px)`; pB.classList.toggle('off',v!=='before'); pA.classList.toggle('off',v!=='after'); note.textContent=notes[v]; };
   btns.forEach(b=>b.addEventListener('click',()=>{auto=false;go(b.dataset.v)}));
   let auto=!RM; go('before');
@@ -222,7 +222,7 @@ document.querySelectorAll('.rv').forEach(el => RM ? el.classList.add('in') : io.
 
 addEventListener('load', () => {
   drawHubs();
-  const mob = document.getElementById('hubBm'); if (mob) hub(mob, ['CRM','Knowledge','Gmail','Calendar','n8n']);
+  const mob = document.getElementById('hubBm'); if (mob) hub(mob, ['Customers','Policies','Email','Calendar','Files']);
   chatLoop(document.getElementById('chatA'), chatScriptA);
   chatLoopB(document.getElementById('chatB'));
   const cbm = document.getElementById('chatBm'); if (cbm) chatLoopB(cbm);

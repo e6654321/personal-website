@@ -274,3 +274,13 @@ footer nav{display:flex;gap:18px}
   .rv,.pal-item,.fade{opacity:1;transform:none}
   .streak{display:none}
 }
+
+/* Before/after: clean flow pane */
+.flowclean{height:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:center;padding:28px 24px 64px;background:#0c0c0d}
+.fc-step{border:1px solid var(--line2);border-radius:14px;padding:18px 16px;background:var(--panel2);display:flex;flex-direction:column;gap:6px;position:relative}
+.fc-step small{font:600 11px var(--mono);color:var(--ink3)}
+.fc-step b{font-size:17px;color:var(--ink)}
+.fc-step span{font-size:13.5px;color:var(--ink2)}
+.fc-step.hl{border-color:var(--acc);box-shadow:0 0 0 4px rgba(255,90,54,.12)}
+.fc-step.hl small{color:var(--acc)}
+@media(max-width:760px){.flowclean{grid-template-columns:1fr 1fr;padding:18px 14px 90px;gap:10px}.fc-step{padding:12px}.fc-step b{font-size:15px}}

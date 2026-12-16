@@ -35,7 +35,7 @@ const jsonLd = {
   email: `mailto:${site.email}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Cebu City', addressCountry: 'PH' },
   sameAs: [site.linkedin, site.github],
-  knowsAbout: ['AI automation', 'Claude', 'Model Context Protocol', 'n8n', 'TypeScript', 'Next.js', 'React Native'],
+  knowsAbout: ['AI assistants', 'Automation', 'Web development', 'Mobile apps'],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
